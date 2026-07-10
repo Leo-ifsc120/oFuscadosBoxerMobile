@@ -1,0 +1,33 @@
+{
+  "short_name": "OfuscadosBoxer",
+  "name": "Oficina OfuscadosBoxer",
+  "description": "Sistema de Oficina OfuscadosBoxer",
+  "scope": "/oFuscadosBoxerMobile/",
+  "icons": [
+    {
+      "src": "/oFuscadosBoxerMobile/src/Main/img/car-icon-png-small.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/oFuscadosBoxerMobile/src/Main/img/car-icon-png-big.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "background_color": "#ffffff",
+  "theme_color": "#4b0082",
+  "start_url": "/oFuscadosBoxerMobile/src/Main/PHP/Tables/tabelas.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "categories": ["productivity"],
+  "screenshots": [
+    {
+      "src": "/oFuscadosBoxerMobile/src/Main/img/car-icon-png-small.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

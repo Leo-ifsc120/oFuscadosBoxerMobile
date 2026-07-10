@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#667eea">
+    <meta name="description" content="Aplicativo para gerenciar clientes, serviços e veículos da oficina OFuscadosBoxer">
+    <meta name="keywords" content="oficina, serviços, veículos, gerenciamento">
+    <meta name="author" content="OFuscadosBoxer">
+    <meta name="apple-mobile-web-app-title" content="OFuscadosBoxer">
+    <link rel="manifest" href="/src/Main/manifest.json">
+    <link rel="icon" type="image/png" href="/src/Main/img/Imagens/icon-192.png">
+    <link rel="apple-touch-icon" href="/src/Main/img/Imagens/icon-192.png">
+    <link rel="shortcut icon" href="/src/Main/img/Imagens/icon-192.png" type="image/png">
+    <title>OFuscadosBoxer</title>
+    <link rel="stylesheet" href="../../CSS/styleTabelas.css">
+    <link rel="stylesheet" href="../../CSS/tablesStyle.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="mobile-optimized">
+
+<header class="d-flex align-items-center">
+    <div class="container-fluid d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center">
+            <img alt="Logo" src="../../img/Imagens/oFuscadosLogo.jpg" id="logo">
+            <p id="title"><strong>OFuscadosBoxer</strong></p>
+        </div>
+        <!-- Install Button - Always visible -->
+        <button id="pwa-install-btn" class="btn btn-light pwa-install-btn" title="Instalar aplicativo na tela inicial">
+            📱 Instalar App
+        </button>
+    </div>
+</header>
+
+<div class="container-fluid">
+    <!-- Search Bar -->
+    <div class="search-container mb-4">
+        <div class="input-group">
+            <span class="input-group-text">🔍</span>
+            <input 
+                type="text" 
+                id="search-input" 
+                class="form-control" 
+                placeholder="Buscar por ID ou Índice (ex: 5, 10, ABC123)..."
+                aria-label="Buscar por índice"
+                title="Busque por qualquer ID ou número identificador"
+            >
+            <button class="btn btn-outline-secondary" type="button" id="clear-search-btn" title="Limpar busca">✕ Limpar</button>
+        </div>
+        <small class="form-text text-muted mt-2">
+            💡 Digite um ID para filtrar resultados em tempo real
+        </small>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <ul class="nav nav-tabs mb-4" id="tableNav" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="clientes-tab" data-bs-toggle="tab" data-bs-target="#clientes" type="button" role="tab" aria-controls="clientes" aria-selected="true">
+                Clientes
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="servicos-tab" data-bs-toggle="tab" data-bs-target="#servicos" type="button" role="tab" aria-controls="servicos" aria-selected="false">
+                Serviços
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="veiculos-tab" data-bs-toggle="tab" data-bs-target="#veiculos" type="button" role="tab" aria-controls="veiculos" aria-selected="false">
+                Veículos
+            </button>
+        </li>
+    </ul>
+
+    <!-- Tab Content -->
+    <div class="tab-content" id="tableContent">
+        <div class="tab-pane fade show active" id="clientes" role="tabpanel" aria-labelledby="clientes-tab">
+            <div class="table-container">
+                <div class="loading" id="clientes-loading">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Carregando...</span>
+                    </div>
+                    <p>Carregando Clientes...</p>
+                </div>
+                <div id="clientes-content"></div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="servicos" role="tabpanel" aria-labelledby="servicos-tab">
+            <div class="table-container">
+                <div class="loading" id="servicos-loading">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Carregando...</span>
+                    </div>
+                    <p>Carregando Serviços...</p>
+                </div>
+                <div id="servicos-content"></div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="veiculos" role="tabpanel" aria-labelledby="veiculos-tab">
+            <div class="table-container">
+                <div class="loading" id="veiculos-loading">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Carregando...</span>
+                    </div>
+                    <p>Carregando Veículos...</p>
+                </div>
+                <div id="veiculos-content"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PWA Update Notification -->
+<div id="pwa-update-notification" class="pwa-update-notification" style="display: none;">
+    <div class="pwa-update-content">
+        <p>🔄 Nova versão disponível</p>
+        <div class="pwa-update-buttons">
+            <button class="btn btn-primary btn-sm" onclick="pwaHelper.updateApp()">Atualizar</button>
+            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('pwa-update-notification').style.display = 'none'">Depois</button>
+        </div>
+    </div>
+</div>
+
+<!-- CRUD Modal -->
+<div id="crudModal">
+    <div class="modal-content-custom">
+        <div class="modal-header-custom">
+            <h5 id="modalTitle">Novo Registro</h5>
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+        </div>
+        <form id="crudForm">
+            <div id="formContent"></div>
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-primary flex-grow-1">💾 Salvar</button>
+                <button type="button" class="btn btn-secondary flex-grow-1" onclick="closeModal()">❌ Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../JavaScript/pwa-helper.js"></script>
+<script src="../../JavaScript/tablesManager.js"></script>
+
+</body>
+</html>

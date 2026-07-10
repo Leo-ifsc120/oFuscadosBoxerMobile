@@ -1,0 +1,960 @@
+/* General Styles */
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    background-color: #f8f9fa;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Search Container Styles */
+.search-container {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin: 0 15px;
+}
+
+.search-container .input-group {
+    max-width: 500px;
+}
+
+.search-container .form-control {
+    border: 2px solid #e0e0e0;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+}
+
+.search-container .form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+.search-container .input-group-text {
+    background-color: #f8f9fa;
+    border: 2px solid #e0e0e0;
+    color: #667eea;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+#clear-search-btn {
+    border: 2px solid #e0e0e0;
+    color: #666;
+    transition: all 0.3s ease;
+}
+
+#clear-search-btn:hover {
+    background-color: #f8f9fa;
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.search-result-message {
+    margin: 10px 15px 15px 15px;
+    animation: slideDown 0.3s ease-out;
+}
+
+/* Header Styles */
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px 0;
+    margin-bottom: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+header .container-fluid {
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+}
+
+header img {
+    max-height: 50px;
+    width: auto;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+header p {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: bold;
+    word-break: break-word;
+}
+
+/* Navigation Tabs Styles */
+.nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 5px;
+    padding: 0 15px;
+    border-bottom: 2px solid #e0e0e0;
+    margin-bottom: 15px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.nav-tabs .nav-item {
+    flex-shrink: 0;
+}
+
+.nav-tabs .nav-link {
+    color: #667eea;
+    border: none;
+    border-bottom: 3px solid transparent;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 12px 15px;
+    white-space: nowrap;
+    font-size: 0.95rem;
+}
+
+.nav-tabs .nav-link:hover {
+    color: #764ba2;
+    border-bottom-color: #667eea;
+}
+
+.nav-tabs .nav-link.active {
+    color: #fff;
+    background-color: #667eea;
+    border: none;
+    border-radius: 5px 5px 0 0;
+}
+
+/* Table Container Styles */
+.table-container {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin: 0 15px 20px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+    min-width: 100%;
+}
+
+.table thead {
+    background-color: #f8f9fa;
+    position: sticky;
+    top: 0;
+}
+
+.table thead th {
+    border-bottom: 2px solid #667eea;
+    color: #667eea;
+    font-weight: 600;
+    padding: 12px 8px;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 10px 8px;
+    vertical-align: middle;
+    word-break: break-word;
+}
+
+/* Loading Spinner Styles */
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: #667eea;
+}
+
+/* Tab Pane Animation */
+.tab-pane {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Modal Styles */
+#crudModal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.modal-content-custom {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header-custom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #667eea;
+    gap: 10px;
+}
+
+.modal-header-custom h5 {
+    color: #667eea;
+    font-weight: 600;
+    margin: 0;
+    flex-grow: 1;
+    font-size: 1.1rem;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #666;
+    transition: color 0.3s ease;
+    padding: 5px;
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-btn:hover {
+    color: #000;
+}
+
+/* Button Styles */
+.btn {
+    transition: all 0.3s ease;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    font-weight: 500;
+}
+
+.btn-sm {
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.btn-success {
+    background-color: #28a745;
+    border-color: #28a745;
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+}
+
+.btn-primary {
+    background-color: #667eea;
+    border-color: #667eea;
+    color: white;
+    flex-grow: 1;
+}
+
+.btn-primary:hover {
+    background-color: #5568d3;
+    border-color: #4c5bbf;
+}
+
+.btn-warning {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #000;
+}
+
+.btn-warning:hover {
+    background-color: #e0a800;
+    border-color: #d39e00;
+    color: #000;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    color: white;
+    flex-grow: 1;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+    border-color: #545b62;
+}
+
+/* Form Styles */
+.form-label {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-control {
+    border-color: #ddd;
+    transition: all 0.3s ease;
+    padding: 10px 12px;
+    font-size: 16px;
+    border-radius: 5px;
+    min-height: 44px;
+}
+
+.form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+textarea.form-control {
+    resize: vertical;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100px;
+}
+
+/* Alert Styles */
+.alert {
+    border-radius: 5px;
+    border: none;
+    margin: 15px 0;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.alert-info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+/* Action Buttons Container */
+.action-buttons {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.action-cell {
+    white-space: normal;
+}
+
+.action-buttons .btn {
+    flex-grow: 1;
+    min-width: 80px;
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+    .container-fluid {
+        padding: 0;
+    }
+    
+    .search-container {
+        margin: 0 10px 15px;
+    }
+    
+    .table-container {
+        margin: 0 10px 15px;
+        padding: 12px;
+    }
+
+    .nav-tabs {
+        padding: 0 10px;
+        margin: 0 -10px;
+    }
+
+    .btn {
+        min-height: 40px;
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+
+    .table {
+        font-size: 0.85rem;
+    }
+
+    .table thead th {
+        padding: 10px 6px;
+    }
+
+    .table tbody td {
+        padding: 8px 6px;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 12px 0;
+        margin-bottom: 15px;
+    }
+
+    header img {
+        max-height: 45px;
+        margin-right: 8px;
+    }
+
+    header p {
+        font-size: 1.1rem;
+    }
+
+    #pwa-install-btn {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+        min-height: 36px;
+        margin-left: 8px;
+    }
+
+    .search-container {
+        margin: 0 8px 12px;
+        padding: 12px;
+    }
+
+    .search-container .input-group {
+        max-width: 100%;
+    }
+
+    .search-container .form-control {
+        font-size: 0.9rem;
+    }
+
+    .nav-tabs {
+        padding: 0 10px;
+        margin-bottom: 10px;
+    }
+
+    .nav-tabs .nav-link {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+
+    .modal-content-custom {
+        padding: 18px;
+        border-radius: 12px;
+    }
+
+    .modal-header-custom {
+        margin-bottom: 15px;
+        padding-bottom: 12px;
+    }
+
+    .modal-header-custom h5 {
+        font-size: 1rem;
+    }
+
+    .table-container {
+        margin: 0 8px 12px;
+        padding: 10px;
+        border-radius: 6px;
+    }
+
+    .btn {
+        min-height: 40px;
+        padding: 8px 10px;
+        font-size: 0.85rem;
+    }
+
+    .btn-sm {
+        min-height: 34px;
+        padding: 5px 8px;
+        font-size: 0.8rem;
+    }
+
+    .table {
+        font-size: 0.8rem;
+    }
+
+    .table thead th {
+        padding: 8px 5px;
+        font-size: 0.8rem;
+    }
+
+    .table tbody td {
+        padding: 7px 5px;
+        font-size: 0.8rem;
+    }
+
+    .form-label {
+        font-size: 0.9rem;
+        margin-bottom: 6px;
+    }
+
+    .form-control {
+        font-size: 16px;
+        min-height: 40px;
+        padding: 8px 10px;
+    }
+
+    .d-flex.gap-2 {
+        flex-direction: column;
+        gap: 8px !important;
+    }
+
+    .d-flex.gap-2 .btn {
+        width: 100%;
+        flex-grow: 1 !important;
+    }
+
+    textarea.form-control {
+        min-height: 80px;
+    }
+
+    .loading {
+        padding: 30px 15px;
+    }
+
+    .alert {
+        font-size: 0.9rem;
+        margin: 0 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 10px 0;
+        margin-bottom: 12px;
+    }
+
+    header .container-fluid {
+        padding: 0 10px;
+        gap: 8px;
+    }
+
+    header img {
+        max-height: 40px;
+        margin-right: 8px;
+        flex-shrink: 0;
+    }
+
+    header p {
+        font-size: 1rem;
+        flex: 1;
+        min-width: 0;
+    }
+
+    #pwa-install-btn {
+        padding: 5px 10px;
+        font-size: 0.75rem;
+        min-height: 32px;
+        margin-left: auto;
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    .search-container {
+        margin: 0 5px 10px;
+        padding: 10px;
+    }
+
+    .search-container .input-group {
+        max-width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .search-container .form-control,
+    .search-container .input-group-text,
+    #clear-search-btn {
+        font-size: 0.85rem;
+        padding: 6px 8px;
+    }
+
+    #clear-search-btn {
+        min-height: 36px;
+        white-space: nowrap;
+    }
+
+    .search-container .form-text {
+        font-size: 0.75rem;
+    }
+
+    .search-result-message {
+        margin: 8px 5px 10px;
+        font-size: 0.85rem;
+    }
+
+    .nav-tabs {
+        padding: 0 8px;
+        gap: 3px;
+        margin-bottom: 8px;
+    }
+
+    .nav-tabs .nav-link {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+    }
+
+    .table-container {
+        margin: 0 5px 10px;
+        padding: 8px;
+    }
+
+    .btn {
+        min-height: 38px;
+        padding: 7px 10px;
+        font-size: 0.8rem;
+    }
+
+    .btn-sm {
+        min-height: 32px;
+        padding: 4px 6px;
+        font-size: 0.75rem;
+        gap: 3px;
+    }
+
+    .table {
+        font-size: 0.75rem;
+    }
+
+    .table thead th {
+        padding: 6px 4px;
+        font-size: 0.75rem;
+    }
+
+    .table tbody td {
+        padding: 5px 4px;
+        font-size: 0.75rem;
+    }
+
+    .modal-content-custom {
+        width: 100%;
+        max-width: 100%;
+        padding: 15px;
+        margin: auto;
+    }
+
+    .modal-header-custom h5 {
+        font-size: 0.95rem;
+    }
+
+    .form-label {
+        font-size: 0.85rem;
+        margin-bottom: 5px;
+    }
+
+    .form-control {
+        font-size: 16px;
+        min-height: 40px;
+        padding: 8px 10px;
+    }
+
+    .close-btn {
+        font-size: 24px;
+        min-width: 40px;
+        min-height: 40px;
+    }
+
+    .loading {
+        padding: 25px 10px;
+        font-size: 0.9rem;
+    }
+
+    .alert {
+        font-size: 0.85rem;
+        margin: 0 8px;
+        padding: 10px;
+    }
+
+    textarea.form-control {
+        min-height: 70px;
+    }
+
+    .mb-3 {
+        margin-bottom: 10px !important;
+    }
+
+    .mt-4 {
+        margin-top: 12px !important;
+    }
+}
+
+/* Utility Classes */
+.text-muted {
+    color: #999 !important;
+}
+
+.gap-2 {
+    gap: 0.5rem;
+}
+
+.flex-grow-1 {
+    flex-grow: 1;
+}
+
+/* Safe area support for notch devices */
+@supports (padding: max(0px)) {
+    body {
+        padding-left: max(0px, env(safe-area-inset-left));
+        padding-right: max(0px, env(safe-area-inset-right));
+        padding-top: max(0px, env(safe-area-inset-top));
+        padding-bottom: max(0px, env(safe-area-inset-bottom));
+    }
+}
+
+/* Print styles */
+@media print {
+    header,
+    .nav-tabs,
+    .btn,
+    #crudModal {
+        display: none;
+    }
+
+    .table-container {
+        box-shadow: none;
+        page-break-inside: avoid;
+    }
+
+    .table {
+        font-size: 12pt;
+    }
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+    .btn:active {
+        transform: scale(0.98);
+    }
+
+    .nav-tabs .nav-link {
+        padding: 14px 18px;
+    }
+
+    .form-control:focus {
+        box-shadow: none;
+        border-width: 2px;
+    }
+}
+
+/* PWA Install Button Styles */
+#pwa-install-btn {
+    background-color: #ffffff;
+    color: #667eea;
+    border: 2px solid #667eea;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 5px;
+    white-space: nowrap;
+    animation: slideDown 0.3s ease-out;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+    margin-left: auto;
+}
+
+#pwa-install-btn:hover {
+    background-color: #667eea;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.5);
+}
+
+#pwa-install-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.pwa-install-btn {
+    animation: slideDown 0.3s ease-out;
+}
+
+/* PWA Update Notification */
+.pwa-update-notification {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+    animation: slideUp 0.3s ease-out;
+}
+
+.pwa-update-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    width: 100%;
+}
+
+.pwa-update-content p {
+    margin: 0;
+    font-weight: 500;
+}
+
+.pwa-update-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.pwa-toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #28a745;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+    animation: toastSlideUp 0.3s ease-out;
+    font-weight: 500;
+}
+
+@keyframes toastSlideUp {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* Offline mode styles */
+body.offline {
+    opacity: 0.9;
+}
+
+body.offline::before {
+    content: '📡 Modo offline';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: #ff9800;
+    color: white;
+    padding: 8px;
+    text-align: center;
+    font-weight: 500;
+    z-index: 10000;
+    font-size: 0.9rem;
+}
+
+body.offline header {
+    margin-top: 30px;
+}
+
+/* PWA Standalone mode */
+body.pwa-standalone {
+    padding-top: constant(safe-area-inset-top);
+    padding-bottom: constant(safe-area-inset-bottom);
+}
+
+@media (display-mode: standalone) {
+    body {
+        padding-top: constant(safe-area-inset-top);
+        padding-bottom: constant(safe-area-inset-bottom);
+    }
+
+    #pwa-install-btn {
+        display: none !important;
+    }
+}

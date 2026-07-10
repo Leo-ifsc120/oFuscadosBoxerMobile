@@ -1,0 +1,18 @@
+{
+  "name": "ofuscadosboxer",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/Main/JavaScript/tablesManager.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Leo-ifsc120/oFuscadosBoxer.git"
+  },
+  "private": true,
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "tedious": "^19.2.1"
+  }
+}
